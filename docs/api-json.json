@@ -1,0 +1,298 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/status": {
+            "get": {
+                "operationId": "StatusController_status",
+                "parameters": [],
+                "responses": {
+                    "default": {
+                        "description": "Server status response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StatusResponseDto_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Check server status",
+                "tags": [
+                    "status"
+                ]
+            }
+        },
+        "/todo": {
+            "get": {
+                "operationId": "TodoController_todos",
+                "parameters": [],
+                "responses": {
+                    "default": {
+                        "description": "Todo list response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoListDto_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get all todos",
+                "tags": [
+                    "todo"
+                ]
+            },
+            "post": {
+                "operationId": "TodoController_createTodo",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateTodoDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": "Todo response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoModel_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Create a todo",
+                "tags": [
+                    "todo"
+                ]
+            }
+        },
+        "/todo/{id}": {
+            "get": {
+                "operationId": "TodoController_getTodo",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "404": {
+                        "description": "Todo not found."
+                    },
+                    "default": {
+                        "description": "Todo response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoModel_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get a todo",
+                "tags": [
+                    "todo"
+                ]
+            },
+            "put": {
+                "operationId": "TodoController_updateTodo",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateTodoDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "default": {
+                        "description": "Todo response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TodoModel_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Update a todo",
+                "tags": [
+                    "todo"
+                ]
+            },
+            "delete": {
+                "operationId": "TodoController_deleteTodo",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "default": {
+                        "description": "Todo response.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteTodoDto_Output"
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Delete a todo",
+                "tags": [
+                    "todo"
+                ]
+            }
+        }
+    },
+    "info": {
+        "title": "NestJS Zod Sample API",
+        "description": "",
+        "version": "1.0.0",
+        "contact": {},
+        "license": {
+            "name": "Apache 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        }
+    },
+    "tags": [],
+    "servers": [],
+    "components": {
+        "securitySchemes": {
+            "bearer": {
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "type": "http"
+            }
+        },
+        "schemas": {
+            "StatusResponseDto_Output": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "additionalProperties": false
+            },
+            "TodoModel_Output": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "completed": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title"
+                ],
+                "id": "TodoModel_Output",
+                "additionalProperties": false
+            },
+            "TodoListDto_Output": {
+                "type": "object",
+                "properties": {
+                    "todos": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TodoModel_Output"
+                        }
+                    }
+                },
+                "required": [
+                    "todos"
+                ],
+                "additionalProperties": false
+            },
+            "CreateTodoDto": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "completed": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "title"
+                ]
+            },
+            "UpdateTodoDto": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "completed": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "DeleteTodoDto_Output": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "const": "Deleted."
+                    }
+                },
+                "required": [
+                    "message"
+                ],
+                "additionalProperties": false
+            }
+        }
+    }
+}
